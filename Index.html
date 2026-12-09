@@ -1,0 +1,336 @@
+<!DOCTYPEhtml>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101014">
+<meta name="description" content="PM Studios — photography, cinematic drone shots and unforgettable birthday surprises.">
+<title>PM Studios | Capture the Moment</title>
+
+<style>
+:root{--bg:#0d0d11;--panel:#17171e;--gold:#e9bd72;--cream:#f6f0e7;--muted:#aaa5a0;--line:#34323a}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--cream);font-family:Arial,Helvetica,sans-serif;line-height:1.6}
+a{color:inherit;text-decoration:none}
+.wrap{width:min(1120px,92%);margin:auto}
+header{position:sticky;top:0;z-index:10;background:#0d0d11ed;backdrop-filter:blur(12px);border-bottom:1px solid #ffffff12}
+nav{height:72px;display:flex;align-items:center;justify-content:space-between}
+.brand{font-size:1.25rem;font-weight:800;letter-spacing:.16em}
+.brand span{color:var(--gold)}
+.navlinks{display:flex;gap:26px;align-items:center;font-size:.9rem;color:#ddd}
+.navlinks a:hover{color:var(--gold)}
+.btn{display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--gold);background:var(--gold);color:#17130e;padding:12px 20px;border-radius:3px;font-weight:700;cursor:pointer;transition:.2s}
+.btn:hover{transform:translateY(-2px);background:#f4d39a}
+.btn.outline{background:transparent;color:var(--gold)}
+.menu{display:none;background:none;border:1px solid var(--line);color:white;padding:8px 12px}
+.hero{min-height:640px;display:grid;align-items:center;position:relative;overflow:hidden;background:radial-gradient(ellipse at 78% 45%,#6b4c2b55,transparent 38%),linear-gradient(115deg,#0d0d11 25%,#17141a 100%)}
+.hero:after{content:"";position:absolute;right:-7%;top:9%;width:54%;height:80%;border:1px solid #e9bd7230;border-radius:50%;transform:rotate(-18deg);box-shadow:0 0 0 28px #e9bd7208,0 0 0 58px #e9bd7205}
+.hero-content{position:relative;z-index:1;max-width:690px;padding:95px 0}
+.eyebrow{color:var(--gold);text-transform:uppercase;letter-spacing:.22em;font-size:.75rem;font-weight:700}
+h1{font-family:Georgia,serif;font-size:clamp(3rem,7vw,6.4rem);line-height:.98;font-weight:500;margin:18px 0 24px;letter-spacing:-.04em}
+h1 em{color:var(--gold);font-weight:400}
+.hero p{max-width:520px;color:#c5c0bb;font-size:1.08rem}
+.actions{display:flex;gap:13px;flex-wrap:wrap;margin-top:30px}
+.hero-note{margin-top:55px;color:#8f8983;font-size:.78rem;letter-spacing:.12em;text-transform:uppercase}
+section{padding:88px 0}
+.section-head{max-width:620px;margin-bottom:38px}
+.section-head h2{font:500 clamp(2.2rem,4vw,3.5rem)/1.1 Georgia,serif;margin:10px 0 14px}
+.section-head p{color:var(--muted);margin:0}
+.services{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.service{background:var(--panel);border:1px solid var(--line);padding:28px;min-height:255px;position:relative;overflow:hidden}
+.service .num{color:var(--gold);font-size:.78rem;letter-spacing:.15em}
+.service h3{font:500 1.65rem Georgia,serif;margin:30px 0 10px}
+.service p{color:var(--muted);font-size:.94rem}
+.service:after{content:"";position:absolute;width:130px;height:130px;border:1px solid #e9bd7225;border-radius:50%;right:-45px;bottom:-60px}
+.gallery{background:#121217}
+.gallery-grid{display:grid;grid-template-columns:1.2fr 1fr 1fr;grid-template-rows:190px 190px;gap:12px}
+.tile{border:1px solid #ffffff1c;display:flex;align-items:end;padding:18px;background:linear-gradient(145deg,#40352b,#19191f 65%);position:relative;overflow:hidden}
+.tile:before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 70% 30%,#e9bd7240,transparent 42%)}
+.tile strong{position:relative;font:1.25rem Georgia,serif}
+.tile:first-child{grid-row:span 2;background:linear-gradient(145deg,#59442e,#202027 70%)}
+.tile:nth-child(2){background:linear-gradient(145deg,#293e4b,#17191f 70%)}
+.tile:nth-child(3){background:linear-gradient(145deg,#49383b,#19191f 70%)}
+.tile:nth-child(4){background:linear-gradient(145deg,#49412e,#19191f 70%)}
+.tile:nth-child(5){background:linear-gradient(145deg,#323b35,#19191f 70%)}
+.process{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.step{border-top:1px solid var(--gold);padding-top:18px}
+.step b{color:var(--gold);font-size:.8rem;letter-spacing:.12em}
+.step h3{font:1.35rem Georgia,serif;margin:10px 0}
+.step p{color:var(--muted);font-size:.92rem}
+.booking{background:#17161a}
+.booking-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:55px;align-items:start}
+.booking-copy h2{font:500 clamp(2.3rem,4vw,3.6rem)/1.1 Georgia,serif;margin:12px 0}
+.booking-copy p{color:var(--muted)}
+.contactline{color:var(--gold);margin-top:25px;font-weight:700}
+form{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.field{display:flex;flex-direction:column;gap:7px}
+.field.full{grid-column:1/-1}
+label{font-size:.82rem;color:#d9d2c8}
+input,select,textarea{width:100%;background:#101015;border:1px solid #3b3940;color:var(--cream);padding:13px;border-radius:2px;font:inherit}
+textarea{min-height:105px;resize:vertical}
+input:focus,select:focus,textarea:focus{outline:1px solid var(--gold);border-color:var(--gold)}
+.form-actions{grid-column:1/-1;display:flex;gap:10px;flex-wrap:wrap}
+.hint{grid-column:1/-1;color:#aaa;font-size:.78rem;margin:0}
+footer{padding:30px 0;border-top:1px solid var(--line);color:#9e9891;font-size:.84rem}
+.foot{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.social{color:var(--gold)}
+
+.whatsapp-float{
+position:fixed;width:60px;height:60px;bottom:25px;right:25px;
+background:#25D366;border-radius:50%;display:flex;
+align-items:center;justify-content:center;z-index:9999;
+box-shadow:0 4px 10px rgba(0,0,0,0.3)
+}
+.whatsapp-float img{width:38px;height:38px}
+
+@media(max-width:760px){
+.navlinks{display:none;position:absolute;top:72px;left:0;right:0;background:#111116;padding:20px 5%;flex-direction:column;align-items:flex-start;border-bottom:1px solid var(--line)}
+.navlinks.open{display:flex}
+.menu{display:block}
+.nav-cta{display:none}
+.hero{min-height:590px}
+.hero:after{width:80%;right:-38%;opacity:.7}
+.services,.process{grid-template-columns:1fr}
+.gallery-grid{grid-template-columns:1fr 1fr;grid-template-rows:180px 150px 150px}
+.tile:first-child{grid-row:auto;grid-column:span 2}
+.booking-grid{grid-template-columns:1fr;gap:28px}
+form{grid-template-columns:1fr}
+.field.full,.form-actions,.hint{grid-column:1}
+.foot{flex-direction:column}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<div class="wrap">
+<nav>
+<a class="brand" href="#home">PM <span>STUDIOS</span></a>
+<button class="menu" id="menuBtn" aria-label="Toggle navigation">Menu</button>
+<div class="navlinks" id="navlinks">
+<a href="#services">Services</a>
+<a href="#work">Our style</a>
+<a href="#process">How it works</a>
+<a href="#booking">Contact</a>
+</div>
+<a class="btn nav-cta" href="#booking">Book a session</a>
+</nav>
+</div>
+</header>
+
+<main>
+
+<section class="hero" id="home">
+<div class="wrap">
+<div class="hero-content">
+<div class="eyebrow">Photography • Aerial • Celebrations</div>
+<h1>Moments worth<br><em>remembering.</em></h1>
+<p>From beautiful portraits and cinematic drone views to thoughtful birthday surprises, PM Studios helps turn your special moments into lasting memories.</p>
+<div class="actions">
+<a class="btn" href="#booking">Plan your shoot</a>
+<a class="btn outline" href="#services">Explore services</a>
+</div>
+<div class="hero-note">Your story. Our lens. Beautifully captured.</div>
+</div>
+</div>
+</section>
+
+<section id="services">
+<div class="wrap">
+<div class="section-head">
+<div class="eyebrow">What we do</div>
+<h2>Make every moment count.</h2>
+<p>Choose one experience or combine services to create something unforgettable.</p>
+</div>
+<div class="services">
+<article class="service">
+<div class="num">01 / PHOTOGRAPHY</div>
+<h3>Photography</h3>
+<p>Portraits, personal shoots, celebrations and event coverage — captured with care and creativity.</p>
+</article>
+<article class="service">
+<div class="num">02 / DRONE SHOTS</div>
+<h3>Drone & aerial views</h3>
+<p>Fresh perspectives and cinematic aerial footage for events, locations and special projects.</p>
+</article>
+<article class="service">
+<div class="num">03 / BIRTHDAY SURPRISES</div>
+<h3>Birthday surprises</h3>
+<p>Help make someone feel celebrated with a memorable surprise planned around their special day.</p>
+</article>
+</div>
+</div>
+</section>
+
+<section class="gallery" id="work">
+<div class="wrap">
+<div class="section-head">
+<div class="eyebrow">The PM Studios feeling</div>
+<h2>Every frame tells a story.</h2>
+<p>A preview of the experiences we create. Replace these panels with your own best photos and videos when you're ready.</p>
+</div>
+<div class="gallery-grid">
+<div class="tile"><strong>Portrait moments</strong></div>
+<div class="tile"><strong>Sky-high views</strong></div>
+<div class="tile"><strong>Event highlights</strong></div>
+<div class="tile"><strong>Birthday magic</strong></div>
+<div class="tile"><strong>Behind the scenes</strong></div>
+</div>
+</div>
+</section>
+
+<section id="process">
+<div class="wrap">
+<div class="section-head">
+<div class="eyebrow">Simple from start to finish</div>
+<h2>Here's how it works.</h2>
+</div>
+<div class="process">
+<div class="step"><b>STEP 01</b><h3>Tell us your idea</h3><p>Share the service, date, location and the kind of experience you're imagining.</p></div>
+<div class="step"><b>STEP 02</b><h3>Let's plan it</h3><p>We'll discuss the details, availability and a package that suits your plans.</p></div>
+<div class="step"><b>STEP 03</b><h3>Enjoy the moment</h3><p>We bring the creativity and care. You enjoy the experience and the memories.</p></div>
+</div>
+</div>
+</section>
+
+<section class="booking" id="booking">
+<div class="wrap booking-grid">
+
+<div class="booking-copy">
+<div class="eyebrow">Let's create something</div>
+<h2>What's the occasion?</h2>
+<p>Send PM Studios a booking enquiry. Fill in the details and the site will prepare a message you can send directly through WhatsApp.</p>
+<div class="contactline">PM STUDIOS · BOOKINGS & ENQUIRIES</div>
+</div>
+
+<form id="bookingForm">
+
+<!-- PM Studios WhatsApp number: customers do not need to enter this -->
+<input type="hidden" id="studioWhatsApp" value="2347037499376">
+
+<div class="field">
+<label for="name">Your name</label>
+<input id="name" name="name" placeholder="Enter your name" required>
+</div>
+
+<div class="field">
+<label for="phone">Your phone number</label>
+<input id="phone" name="phone" placeholder="Your contact number" required>
+</div>
+
+<div class="field">
+<label for="service">Service</label>
+<select id="service" name="service" required>
+<option value="">Choose a service</option>
+<option>Photography</option>
+<option>Drone shots</option>
+<option>Birthday surprise</option>
+<option>Photography + drone</option>
+<option>Multiple services</option>
+</select>
+</div>
+
+<div class="field">
+<label for="date">Preferred date</label>
+<input id="date" name="date" type="date">
+</div>
+
+<div class="field full">
+<label for="location">Event location</label>
+<input id="location" name="location" placeholder="City or venue">
+</div>
+
+<div class="field full">
+<label for="details">Tell us a little more</label>
+<textarea id="details" name="details" placeholder="What would you like us to capture or plan?"></textarea>
+</div>
+
+<div class="form-actions">
+<button class="btn" type="submit">Send booking enquiry</button>
+<button class="btn outline" type="button" id="copyBtn">Copy message</button>
+</div>
+
+<p class="hint" id="formStatus" aria-live="polite">Your enquiry is prepared on this page. No booking is confirmed until PM Studios replies.</p>
+
+</form>
+</div>
+</section>
+
+</main>
+
+<footer>
+<div class="wrap foot">
+<div>© <span id="year"></span> PM Studios. All rights reserved.</div>
+<div>Photography · Drone shots · Birthday surprises</div>
+<a class="social" href="#booking">Make a booking enquiry ↗</a>
+</div>
+</footer>
+
+<!-- Floating WhatsApp icon -->
+<a href="https://wa.me/2347037499376" class="whatsapp-float" target="_blank" rel="noopener" aria-label="Chat with PM Studios on WhatsApp">
+<img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg" alt="WhatsApp">
+</a>
+
+<script>
+const menuBtn=document.getElementById('menuBtn');
+const navlinks=document.getElementById('navlinks');
+
+menuBtn.addEventListener('click',()=>{
+navlinks.classList.toggle('open');
+});
+
+navlinks.querySelectorAll('a').forEach(a=>{
+a.addEventListener('click',()=>navlinks.classList.remove('open'));
+});
+
+document.getElementById('year').textContent=new Date().getFullYear();
+
+const form=document.getElementById('bookingForm');
+const status=document.getElementById('formStatus');
+
+function makeMessage(){
+const get=id=>document.getElementById(id).value.trim();
+
+return `Hello PM Studios! I'd like to make a booking enquiry.
+
+Name: ${get('name')}
+Phone: ${get('phone')}
+Service: ${get('service')}
+Preferred date: ${get('date')||'Not specified'}
+Location: ${get('location')||'Not specified'}
+Details: ${get('details')||'Not specified'}
+
+Please let me know your availability and packages. Thank you!`;
+}
+
+form.addEventListener('submit',e=>{
+e.preventDefault();
+
+if(!form.reportValidity())return;
+
+const number=document.getElementById('studioWhatsApp').value.replace(/\D/g,'');
+
+const url='https://wa.me/'+number+'?text='+encodeURIComponent(makeMessage());
+
+window.open(url,'_blank','noopener');
+
+status.textContent='Your WhatsApp message is ready. Review it and tap Send in WhatsApp.';
+});
+
+document.getElementById('copyBtn').addEventListener('click',async()=>{
+if(!form.reportValidity())return;
+
+try{
+await navigator.clipboard.writeText(makeMessage());
+status.textContent='Booking message copied. Paste it into WhatsApp or another messaging app.';
+}
+catch(e){
+status.textContent=makeMessage();
+}
+});
+</script>
+
+</body>
+</html>
